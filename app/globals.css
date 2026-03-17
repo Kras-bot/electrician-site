@@ -2,14 +2,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2B3145;
+  --primary: #C42424;
+  --card: #252525;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-card: var(--card);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-russo: var(--font-russo-one);
+  --font-roboto: var(--font-roboto-sans);
+  --font-cinzel: var(--font-cinzel-css);
+  --font-inter: var(--font-inter-css);
 }
 
 @media (prefers-color-scheme: dark) {

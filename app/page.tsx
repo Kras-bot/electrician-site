@@ -1,65 +1,75 @@
+import Button from "@/components/Button";
+import Navbar from "@/components/Navbar";
+import ServicesCarousel from "@/components/ServicesCarousel";
 import Image from "next/image";
+import { services } from "@/data/services"
 
 export default function Home() {
+  
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      {/* Main Content */}
+      <div className="relative flex-1">
+        {/* Hero CTA Section */}
+        <section className="relative flex flex-col text-nowrap overflow-hidden
+                            h-[clamp(500px,90vw,600px)] sm:h-140 md:h-130 lg:h-150
+                            ">
+          <Image 
+            src="/Images/electrician-working.jpg" alt="" width={4000} height={2670}
+            className="absolute w-full h-150 object-cover opacity-5 -z-10 inset-0"
+          />
+          <div className="flex flex-col mt-[clamp(100px,30vw,10rem)] ml-[clamp(5px,5vw,4rem)] mx-auto w-[92%] max-w-6xl
+          lg:gap-10 gap-5
+          ">
+            {/* Hero Text Section */}
+            <div className="md:gap-15 gap-5">
+            {/* Hero SuperText */}
+            <p className="font-cinzel text-[clamp(15px,4.2vw,1.4rem)]">Licensed & Insured in the UK</p>
+            {/* Hero Title */}
+            <h1 className="flex flex-col font-russo text-primary text-[clamp(20px,10vw,5rem)] leading-none">
+              <div>
+                Premium Home
+              </div>
+              <div>
+                Electrical Services
+              </div>
+            </h1>
+            {/* Hero Subtext */}
+            <p className="flex flex-col font-roboto font-light text-[clamp(10px,2.5vw,1.2rem)]">
+              Get safe, reliable electrical work from experienced professionals who show 
+              <br />
+              up on time and get the job done right.
+            </p>
+            </div>
+
+            <Button />
+          </div>
+        </section>
+
+        {/* Hero Card Section */}
+        <section className="relative">
+          <div className="h-60 grid overflow-hidden bg-card text-white shadow-xl md:grid-cols-[1.1fr_1.6fr]
+           w-[92%] mx-auto">
+            <div className="bg-primary px-6 py-8">
+              FEATURE ICONS
+            </div>
+            
+            <div className="flex flex-col items-center justify-center px-6 py-8 text-center">
+              <p className="font-russo text-primary text-3xl sm:text-4xl lg:text-5xl">
+                +44 7888399064
+              </p>
+              <button className="mt-6 rounded-full bg-primary px-6 py-3 text-white">
+                Call Now
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Services Section */}
+        <ServicesCarousel services={services} />
+
+      </div>
     </div>
   );
 }
