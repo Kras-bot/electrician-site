@@ -32,3 +32,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes certifications-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--certifications-shift), 0, 0);
+  }
+}
+
+.animate-certifications-marquee {
+  animation: certifications-marquee var(--certifications-duration, 24s) linear infinite;
+  backface-visibility: hidden;
+}

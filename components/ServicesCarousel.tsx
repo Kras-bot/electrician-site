@@ -41,7 +41,7 @@ export default function ServicesCarousel({
   }, [emblaApi, updateControls]);
 
   return (
-    <section className="mx-auto w-[92%] max-w-6xl py-24">
+    <section className="mx-auto w-[95%] max-w-7xl py-24">
       <div className="relative mb-12">
         <div className="text-center">
           <p className="font-ruso text-sm uppercase tracking-[0.3em] text-primary">
@@ -116,7 +116,7 @@ export default function ServicesCarousel({
       <div className="mt-10 flex justify-center">
         <Link
           href="/electrical-services"
-          className="rounded-full bg-primary px-6 py-3 font-roboto text-sm text-background transition hover:bg-primary/90"
+          className="rounded-xs bg-primary px-8 py-4 font-roboto text-base text-background transition hover:bg-primary/90"
         >
           See All Services
         </Link>
