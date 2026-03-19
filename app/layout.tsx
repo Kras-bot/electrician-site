@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Footer from "@/components/Footer";
+import FloatingContactWidgets from "@/components/FloatingContactWidgets";
 import { Geist, Geist_Mono, Russo_One, Roboto, Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -52,6 +54,8 @@ export default function RootLayout({
         className={`${inter.variable} ${cinzel.variable} ${russo.variable} ${roboto.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <FloatingContactWidgets />
+        <Footer />
       </body>
     </html>
   );

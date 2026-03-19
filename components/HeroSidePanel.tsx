@@ -60,14 +60,9 @@ export default function HeroSidePanel() {
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/12 text-background">
                 <FileText className="h-5 w-5" strokeWidth={2} />
               </span>
-              <div>
-                <p className="font-russo text-lg text-background">
-                  Get A Quote
-                </p>
-                <p className="mt-1 font-roboto text-sm text-background/80">
-                  Start your enquiry
-                </p>
-              </div>
+              <p className="font-russo text-lg text-background">
+                Get a Free Quote
+              </p>
             </div>
 
             <ArrowRight className="h-5 w-5 text-background" strokeWidth={2.1} />

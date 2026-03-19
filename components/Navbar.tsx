@@ -26,9 +26,9 @@ function BrandLogo() {
         <p className="font-russo text-[1.55rem] tracking-[-0.04em] text-background sm:text-[2rem]">
           POWERPRO
         </p>
-        <p className="-mt-1 font-russo text-[1.55rem] tracking-[-0.04em] text-background sm:text-[2rem]">
+        {/* <p className="-mt-1 font-russo text-[1.55rem] tracking-[-0.04em] text-background sm:text-[2rem]">
           PRO
-        </p>
+        </p> */}
         <p className="mt-1 font-roboto text-[0.62rem] font-bold tracking-[0.34em] text-primary sm:text-[0.78rem]">
           CONTRACTORS
         </p>
