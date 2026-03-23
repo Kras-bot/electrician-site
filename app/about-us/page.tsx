@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StructuredData from "@/components/StructuredData";
 import { MapPin, Phone, ShieldCheck, Wrench } from "lucide-react";
 import { phoneHref, phoneNumber } from "@/data/contact";
 import { serviceAreas } from "@/data/serviceAreas";
 import { services } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About PowerPro Contractors",
   description:
     "Learn about PowerPro Contractors, a local electrician serving Luton and surrounding areas with reliable domestic electrical work, clear quotes, and tidy service.",
   path: "/about-us",
-  image: "/Images/electrician-working-3.jpg",
   keywords: [
     "about PowerPro Contractors",
     "local electrician Luton",
@@ -23,6 +24,12 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AboutUsPage() {
   return (
     <main className="mx-auto w-[92%] max-w-6xl py-20">
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about-us" },
+        ])}
+      />
       <section className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
         <div>
           <p className="font-russo text-sm uppercase tracking-[0.3em] text-primary">

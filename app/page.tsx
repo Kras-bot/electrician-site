@@ -20,7 +20,7 @@ import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
 import { whyUsItems } from "@/data/whyUs";
 import { buildPageMetadata } from "@/lib/seo";
-import { buildElectricianSchema, buildFaqSchema } from "@/lib/schema";
+import { buildElectricianSchema, buildFaqSchema, buildWebsiteSchema } from "@/lib/schema";
 import { Clock3, MapPin, Phone, Star } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -28,7 +28,6 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "PowerPro Contractors provides electrical repairs, installations, inspections, rewires, and same-day electrician callouts in Luton and surrounding areas.",
   path: "/",
-  image: "/Images/electrician-working.jpg",
   keywords: [
     "electrician in Luton",
     "Luton electrician",
@@ -43,26 +42,20 @@ export default function Home() {
   return (
     <main className="relative">
       <StructuredData
-        data={[buildElectricianSchema(), buildFaqSchema(faqs)]}
+        data={[buildWebsiteSchema(), buildElectricianSchema(), buildFaqSchema(faqs)]}
       />
-      {/* Main Content */}
       <div className="relative">
         <div className="relative overflow-hidden">
           <HeroBackground />
-          {/* Hero CTA Section */}
           <section className="relative z-10 flex flex-col text-nowrap
                             min-h-[clamp(285px,84vw,760px)] sm:min-h-160 md:min-h-150 lg:min-h-130
                             ">
           <div className="hero-intro-fade relative z-10 flex flex-col mt-[clamp(50px,10vw,5rem)] mx-auto w-[92%] max-w-400
           lg:gap-10 gap-5
           ">
-            {/* Hero Text Section */}
             <div className="flex flex-col gap-5">
-            {/* Hero SuperText */}
             <p className="font-cinzel text-[clamp(15px,4.2vw,1.4rem)]">Licensed & Insured in the UK</p>
-            {/* Hero Title */}
             <HeroHeadline />
-            {/* Hero Subtext */}
             <p className="flex flex-col font-roboto font-light text-[clamp(10px,2.5vw,1.2rem)]">
               Get safe, reliable electrical work from experienced professionals who show 
               <br />
@@ -82,7 +75,6 @@ export default function Home() {
           </div>
           </section>
 
-        {/* Hero Card Section */}
         <section className="relative z-10 mt-2 sm:mt-0">
           <div className="mx-auto grid w-[90%] max-w-400 overflow-hidden bg-card text-white shadow-xl md:min-h-[14rem] md:grid-cols-[1.05fr_1.45fr]">
             <div className="order-2 flex items-center bg-card px-4 py-6 sm:px-6 sm:py-8 lg:px-10 xl:px-14 md:order-1">

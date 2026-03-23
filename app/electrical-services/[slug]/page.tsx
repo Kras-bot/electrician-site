@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 import { phoneHref, phoneNumber } from "@/data/contact";
 import { getServiceBySlug, services } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
 
 type ServicePageProps = {
   params: Promise<{
@@ -62,7 +62,6 @@ export async function generateMetadata({
       description:
         "Browse electrical services in Luton including repairs, inspections, rewires, and electrical installations.",
       path: "/electrical-services",
-      image: "/Images/electrician-working-2.jpg",
     });
   }
 
@@ -95,14 +94,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <main className="relative overflow-hidden py-20">
       <StructuredData
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Electrical Services", path: "/electrical-services" },
-          {
-            name: service.title,
-            path: `/electrical-services/${service.slug}`,
-          },
-        ])}
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Electrical Services", path: "/electrical-services" },
+            {
+              name: service.title,
+              path: `/electrical-services/${service.slug}`,
+            },
+          ]),
+          buildServiceSchema(service),
+        ]}
       />
       <ServiceHeroSection
         title={service.title}

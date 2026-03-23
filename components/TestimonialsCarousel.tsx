@@ -3,6 +3,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useEffect, useState } from "react";
+import { googleReviewsUrl } from "@/data/contact";
 import type { Testimonial } from "@/data/testimonials";
 
 type TestimonialsCarouselProps = {
@@ -28,7 +29,7 @@ function RatingStars({ rating }: { rating: number }) {
 
 export default function TestimonialsCarousel({
   testimonials,
-  googleReviewsUrl = "https://share.google/ogkXlZ5OJujnWrEdO",
+  googleReviewsUrl: reviewsHref = googleReviewsUrl,
 }: TestimonialsCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -145,7 +146,7 @@ export default function TestimonialsCarousel({
 
         <div className="mt-8 flex justify-center sm:mt-12">
           <a
-            href={googleReviewsUrl}
+            href={reviewsHref}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center justify-center gap-2.5 bg-[#FFD21E] px-6 py-3.5 font-roboto text-base font-semibold text-foreground transition hover:bg-[#F4C542] sm:gap-3 sm:px-8 sm:py-4 sm:text-lg"

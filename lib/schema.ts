@@ -1,9 +1,8 @@
 import type { FaqItem } from "@/data/faqs";
-import { phoneNumber } from "@/data/contact";
+import type { Service } from "@/data/services";
+import { googleReviewsUrl, phoneE164 } from "@/data/contact";
 import { serviceAreas } from "@/data/serviceAreas";
-import { siteName, siteUrl } from "@/lib/seo";
-
-const googleReviewsUrl = "https://share.google/ogkXlZ5OJujnWrEdO";
+import { defaultOgImage, siteName, siteUrl } from "@/lib/seo";
 
 type BreadcrumbItem = {
   name: string;
@@ -14,10 +13,11 @@ export function buildElectricianSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Electrician",
+    "@id": `${siteUrl}/#electrician`,
     name: siteName,
     url: siteUrl,
-    telephone: phoneNumber,
-    image: `${siteUrl}/Images/electrician-working-3.jpg`,
+    telephone: phoneE164,
+    image: `${siteUrl}${defaultOgImage}`,
     description:
       "PowerPro Contractors provides electrical repairs, installations, inspections, rewires, consumer unit upgrades, and same-day electrician callouts in Luton and nearby areas.",
     areaServed: serviceAreas.map((area) => ({
@@ -30,6 +30,17 @@ export function buildElectricianSchema() {
       addressCountry: "GB",
     },
     sameAs: [googleReviewsUrl],
+  };
+}
+
+export function buildWebsiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: siteUrl,
+    name: siteName,
+    inLanguage: "en-GB",
   };
 }
 
@@ -57,6 +68,37 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
       position: index + 1,
       name: item.name,
       item: `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function buildServiceSchema(service: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.title,
+    description: service.metaDescription,
+    url: `${siteUrl}/electrical-services/${service.slug}`,
+    areaServed: serviceAreas.map((area) => ({
+      "@type": "City",
+      name: area,
+    })),
+    provider: {
+      "@id": `${siteUrl}/#electrician`,
+    },
+  };
+}
+
+export function buildServiceListSchema(services: Service[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: services.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${siteUrl}/electrical-services/${service.slug}`,
+      name: service.title,
     })),
   };
 }

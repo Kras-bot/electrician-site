@@ -4,14 +4,13 @@ import Image from "next/image";
 import StructuredData from "@/components/StructuredData";
 import { services } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildServiceListSchema } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Electrical Services in Luton",
   description:
     "Browse electrical services in Luton including fault finding, inspections, rewires, consumer unit upgrades, lighting, and general electrical installations.",
   path: "/electrical-services",
-  image: "/Images/electrician-working-2.jpg",
   keywords: [
     "electrical services Luton",
     "electrician services Luton",
@@ -26,10 +25,13 @@ export default function ElectricalServicesPage() {
   return (
     <main className="mx-auto w-[92%] max-w-6xl py-20">
       <StructuredData
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Electrical Services", path: "/electrical-services" },
-        ])}
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Electrical Services", path: "/electrical-services" },
+          ]),
+          buildServiceListSchema(services),
+        ]}
       />
       <div className="mb-12 text-center">
         <p className="font-russo text-sm uppercase tracking-[0.3em] text-primary">

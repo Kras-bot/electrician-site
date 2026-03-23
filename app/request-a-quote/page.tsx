@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StructuredData from "@/components/StructuredData";
 import { ArrowRight, MessageSquare, Phone } from "lucide-react";
 import QuoteRequestForm from "@/components/QuoteRequestForm";
 import { phoneHref, phoneNumber, whatsappHref } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Request an Electrical Quote",
   description:
     "Request an electrical quote in Luton for repairs, installations, inspections, rewires, consumer unit upgrades, and other domestic electrical work.",
   path: "/request-a-quote",
-  image: "/Images/electrician-working-2.jpg",
   keywords: [
     "electrical quote Luton",
     "request electrician quote Luton",
@@ -22,6 +23,12 @@ export const metadata: Metadata = buildPageMetadata({
 export default function RequestQuotePage() {
   return (
     <main className="mx-auto w-[92%] max-w-6xl py-20">
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Request a Quote", path: "/request-a-quote" },
+        ])}
+      />
       <section className="grid gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:items-start">
         <div className="lg:col-start-1">
           <p className="font-russo text-sm uppercase tracking-[0.3em] text-primary">

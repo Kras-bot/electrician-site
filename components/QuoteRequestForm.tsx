@@ -1,31 +1,38 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
 type QuoteFormState = {
   name: string;
   email: string;
-  phone: string;
+  phoneCode: string;
+  phoneLocal: string;
   message: string;
 };
 
 const initialState: QuoteFormState = {
   name: "",
   email: "",
-  phone: "",
+  phoneCode: "+44",
+  phoneLocal: "",
   message: "",
 };
 
 const quoteFormName = "quote-request";
-
-function encodeForm(data: Record<string, string>) {
-  return new URLSearchParams(data).toString();
-}
+const phoneCodeOptions = [
+  { value: "+44", label: "UK (+44)" },
+  { value: "+353", label: "Ireland (+353)" },
+  { value: "+1", label: "USA / Canada (+1)" },
+  { value: "+971", label: "UAE (+971)" },
+  { value: "+91", label: "India (+91)" },
+];
 
 export default function QuoteRequestForm() {
   const [formData, setFormData] = useState<QuoteFormState>(initialState);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const formattedPhone = `${formData.phoneCode} ${formData.phoneLocal.trim()}`.trim();
 
   const handleChange = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -43,15 +50,22 @@ export default function QuoteRequestForm() {
     setStatusMessage("");
 
     try {
-      const response = await fetch("/", {
+      const form = event.currentTarget;
+      const rawFormData = new FormData(form);
+      const encodedFormData = new URLSearchParams();
+
+      rawFormData.forEach((value, key) => {
+        if (typeof value === "string") {
+          encodedFormData.append(key, value);
+        }
+      });
+
+      const response = await fetch("/netlify-form-quote.html", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
         },
-        body: encodeForm({
-          "form-name": quoteFormName,
-          ...formData,
-        }),
+        body: encodedFormData.toString(),
       });
 
       if (!response.ok) {
@@ -82,6 +96,7 @@ export default function QuoteRequestForm() {
     >
       <input type="hidden" name="form-name" value={quoteFormName} />
       <input type="hidden" name="bot-field" />
+      <input type="hidden" name="phone" value={formattedPhone} readOnly />
 
       <div className="grid gap-5 md:grid-cols-2">
         <label className="grid gap-2">
@@ -119,15 +134,51 @@ export default function QuoteRequestForm() {
         <span className="font-roboto text-sm font-medium text-background">
           Phone
         </span>
-        <input
-          type="tel"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-          autoComplete="tel"
-          className="rounded-sm border border-white/10 bg-background px-4 py-3 font-roboto text-base text-card outline-none transition focus:border-primary"
-        />
+        <div className="grid gap-3 sm:grid-cols-[10.25rem_minmax(0,1fr)]">
+          <div className="relative">
+            <select
+              value={formData.phoneCode}
+              onChange={(event) =>
+                setFormData((current) => ({
+                  ...current,
+                  phoneCode: event.target.value,
+                }))
+              }
+              autoComplete="tel-country-code"
+              aria-label="Phone country code"
+              className="h-full w-full appearance-none rounded-sm border border-white/10 bg-background px-4 py-3 pr-10 font-roboto text-base text-card outline-none transition focus:border-primary"
+            >
+              {phoneCodeOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-card/60"
+              strokeWidth={2}
+            />
+          </div>
+
+          <input
+            type="tel"
+            value={formData.phoneLocal}
+            onChange={(event) =>
+              setFormData((current) => ({
+                ...current,
+                phoneLocal: event.target.value,
+              }))
+            }
+            required
+            autoComplete="tel-national"
+            inputMode="tel"
+            pattern="[0-9\s()\-]{6,}"
+            title="Please enter at least 6 digits for the phone number."
+            placeholder="7932 498216"
+            aria-label="Phone number"
+            className="rounded-sm border border-white/10 bg-background px-4 py-3 font-roboto text-base text-card outline-none transition focus:border-primary"
+          />
+        </div>
       </label>
 
       <label className="grid gap-2">

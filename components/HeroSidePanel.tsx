@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, FileText, Star } from "lucide-react";
-
-const googleReviewsHref = "https://share.google/ogkXlZ5OJujnWrEdO";
+import { googleReviewsUrl } from "@/data/contact";
 
 export default function HeroSidePanel() {
   return (
     <aside className="w-[min(42vw,34rem)] min-w-[28rem]">
       <div className="rounded-sm border border-background/10 bg-card/92 p-5 text-background shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-sm">
         <div className="grid gap-4">
-          <a
-            href={googleReviewsHref}
+            <a
+            href={googleReviewsUrl}
             target="_blank"
             rel="noreferrer"
             className="group flex items-center justify-between rounded-sm border border-background/10 bg-background/5 px-5 py-4 transition hover:border-primary/40 hover:bg-background/10"
