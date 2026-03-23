@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Service } from "@/data/services";
 
 type ServicesCarouselProps = {
@@ -20,31 +20,30 @@ export default function ServicesCarousel({
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
-  const updateControls = useCallback(() => {
-    if (!emblaApi) return;
-
-    setCanScrollPrev(emblaApi.canScrollPrev());
-    setCanScrollNext(emblaApi.canScrollNext());
-  }, [emblaApi]);
-
   useEffect(() => {
     if (!emblaApi) return;
 
-    updateControls();
+    const updateControls = () => {
+      setCanScrollPrev(emblaApi.canScrollPrev());
+      setCanScrollNext(emblaApi.canScrollNext());
+    };
+
+    const animationFrame = requestAnimationFrame(updateControls);
     emblaApi.on("select", updateControls);
     emblaApi.on("reInit", updateControls);
 
     return () => {
+      cancelAnimationFrame(animationFrame);
       emblaApi.off("select", updateControls);
       emblaApi.off("reInit", updateControls);
     };
-  }, [emblaApi, updateControls]);
+  }, [emblaApi]);
 
   return (
     <section className="mx-auto w-[95%] max-w-7xl py-24">
       <div className="relative mb-12">
         <div className="text-center">
-          <p className="font-ruso text-sm uppercase tracking-[0.3em] text-primary">
+          <p className="font-russo text-sm uppercase tracking-[0.3em] text-primary">
             What We Do
           </p>
           <h2 className="mt-4 font-russo text-4xl text-foreground sm:text-5xl">

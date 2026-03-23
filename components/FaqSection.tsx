@@ -12,7 +12,7 @@ type FaqSectionProps = {
 };
 
 export default function FaqSection({ faqs }: FaqSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const imageRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -61,11 +61,11 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="mx-auto grid w-[95%] max-w-7xl gap-12 py-24 xl:grid-cols-[minmax(320px,0.92fr)_minmax(0,1.08fr)] xl:items-start"
+      className="mx-auto grid w-[95%] max-w-7xl gap-8 py-14 sm:gap-12 sm:py-24 xl:grid-cols-[minmax(320px,0.92fr)_minmax(0,1.08fr)] xl:items-start"
     >
       <div
         ref={imageRef}
-        className="h-[520px] overflow-hidden rounded-sm shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:h-[620px] xl:h-[720px] xl:self-start"
+        className="h-[250px] overflow-hidden rounded-sm shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:h-[620px] xl:h-[720px] xl:self-start"
       >
         <Image
           src="/Images/electrician-working-2.jpg"
@@ -78,17 +78,17 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
 
       <div ref={contentRef} className="flex flex-col">
         <div className="inline-block bg-primary px-5 py-4">
-          <h2 className="font-russo text-3xl text-background sm:text-4xl">
+          <h2 className="font-russo text-2xl text-background sm:text-4xl">
             Frequently Asked Questions
           </h2>
         </div>
 
-        <p className="mt-6 max-w-[54ch] font-roboto text-base leading-8 text-foreground/78">
+        <p className="mt-4 max-w-[54ch] font-roboto text-sm leading-7 text-foreground/78 sm:mt-6 sm:text-base sm:leading-8">
           Straight answers to common questions about quotes, callouts, service
           areas and electrical work.
         </p>
 
-        <div className="mt-10 overflow-hidden rounded-sm border border-foreground/10 bg-background shadow-[0_10px_30px_rgba(43,49,69,0.05)]">
+        <div className="mt-7 overflow-hidden rounded-sm border border-foreground/10 bg-background shadow-[0_10px_30px_rgba(43,49,69,0.05)] sm:mt-10">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 
@@ -103,7 +103,7 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
                   className="flex w-full items-center justify-between gap-6 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-russo text-xl leading-tight text-foreground sm:text-2xl">
+                  <span className="font-russo text-lg leading-tight text-foreground sm:text-2xl">
                     {faq.question}
                   </span>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/12 text-foreground transition">
@@ -122,7 +122,7 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[60ch] font-roboto text-base leading-8 text-foreground/72">
+                    <p className="max-w-[60ch] font-roboto text-sm leading-7 text-foreground/72 sm:text-base sm:leading-8">
                       {faq.answer}
                     </p>
                   </div>

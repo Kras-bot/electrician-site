@@ -58,13 +58,13 @@ export default function CertificationsBanner({
 
         <div
           ref={measureRef}
-          className="invisible absolute left-0 top-0 flex shrink-0 gap-12 px-6 sm:gap-16"
+          className="invisible absolute left-0 top-0 flex shrink-0 gap-8 px-4 sm:gap-16 sm:px-6"
           aria-hidden="true"
         >
           {certifications.map((certification) => (
             <div
               key={`measure-${certification.name}`}
-              className="flex h-16 w-[150px] shrink-0 items-center justify-center sm:h-20 sm:w-[190px]"
+              className="flex h-12 w-[118px] shrink-0 items-center justify-center sm:h-20 sm:w-[190px]"
             >
               <Image
                 src={certification.imageSrc}
@@ -82,11 +82,11 @@ export default function CertificationsBanner({
           style={marqueeStyle}
         >
           {Array.from({ length: copyCount }).map((_, group) => (
-            <div key={group} className="flex shrink-0 gap-12 px-6 sm:gap-16">
+            <div key={group} className="flex shrink-0 gap-8 px-4 sm:gap-16 sm:px-6">
               {certifications.map((certification) => (
                 <div
                   key={`${group}-${certification.name}`}
-                  className="flex h-16 w-[150px] shrink-0 items-center justify-center sm:h-20 sm:w-[190px]"
+                  className="flex h-12 w-[118px] shrink-0 items-center justify-center sm:h-20 sm:w-[190px]"
                 >
                   <Image
                     src={certification.imageSrc}

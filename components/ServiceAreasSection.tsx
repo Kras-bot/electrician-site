@@ -52,7 +52,7 @@ export default function ServiceAreasSection({
   return (
     <section
       ref={sectionRef}
-      className="mx-auto grid w-[95%] max-w-7xl gap-10 py-24 xl:grid-cols-[1.05fr_0.95fr] xl:items-center"
+      className="mx-auto grid w-[95%] max-w-7xl gap-8 py-14 sm:gap-10 sm:py-24 xl:grid-cols-[1.05fr_0.95fr] xl:items-center"
     >
       <div ref={contentRef}>
         <div className="flex justify-center sm:block">
@@ -63,13 +63,13 @@ export default function ServiceAreasSection({
           </div>
         </div>
 
-        <p className="mt-6 max-w-[58ch] font-roboto text-base leading-8 text-foreground/78">
+        <p className="mt-4 max-w-[58ch] font-roboto text-base leading-8 text-foreground/78 sm:mt-6">
           Trusted domestic electrical work across Luton and the surrounding
           areas, with clear communication, tidy workmanship and dependable
           service.
         </p>
 
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-4">
+        <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-3 sm:mt-10 sm:gap-x-6 sm:gap-y-4">
           {areas.map((area) => (
             <div key={area} className="flex items-start gap-2 sm:gap-3">
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:mt-1 sm:h-6 sm:w-6">
@@ -89,10 +89,10 @@ export default function ServiceAreasSection({
       >
         <Image
           src="/Images/luton-map.png"
-          alt="Electrician working on wiring"
+          alt="Map showing Luton and nearby service areas"
           width={4000}
           height={2670}
-          className="h-[360px] w-full object-cover sm:h-[460px] xl:h-[560px]"
+          className="h-[220px] w-full object-cover sm:h-[460px] xl:h-[560px]"
         />
       </div>
     </section>

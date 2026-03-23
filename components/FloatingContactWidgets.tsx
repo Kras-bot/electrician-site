@@ -1,9 +1,6 @@
 import { Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-
-const phoneNumber = "+44 7888 399064";
-const phoneHref = "tel:+447888399064";
-const whatsappHref = "https://wa.me/447888399064";
+import { phoneHref, phoneNumber, whatsappHref } from "@/data/contact";
 
 function FloatingWidget({
   href,

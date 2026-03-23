@@ -5,6 +5,7 @@
   --foreground: #2B3145;
   --primary: #C42424;
   --card: #252525;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -20,11 +21,9 @@
   --font-inter: var(--font-inter-css);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  overflow-x: hidden;
 }
 
 body {
@@ -45,4 +44,46 @@ body {
 .animate-certifications-marquee {
   animation: certifications-marquee var(--certifications-duration, 24s) linear infinite;
   backface-visibility: hidden;
+}
+
+@keyframes hero-intro-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-intro-fade {
+  animation: hero-intro-fade 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes service-hero-card-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.service-hero-card-pop {
+  animation: service-hero-card-pop 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-fade {
+    animation: none;
+  }
+
+  .service-hero-card-pop {
+    animation: none;
+  }
 }

@@ -10,5 +10,5 @@ export const serviceAreas = [
   "Letchworth Garden City",
   "Stevenage",
   "Hatfield",
-  "Wylwen Garden City",
+  "Welwyn Garden City",
 ];

@@ -1,8 +1,7 @@
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-
-const phoneNumber = "+44 7888 399064";
-const phoneHref = "tel:+447888399064";
+import { phoneHref, phoneNumber } from "@/data/contact";
 
 const footerLinks = [
   { href: "/", label: "Home" },
@@ -11,32 +10,13 @@ const footerLinks = [
   { href: "/contact-us", label: "Contact" },
 ];
 
-function FooterLogo() {
-  return (
-    <div className="flex items-center gap-3 sm:gap-4">
-      <span className="relative block h-11 w-7 shrink-0 sm:h-14 sm:w-9">
-        <span className="absolute inset-0 bg-primary [clip-path:polygon(56%_0,100%_0,66%_42%,100%_42%,30%_100%,43%_58%,0_58%)]" />
-      </span>
-
-      <div className="leading-none">
-        <p className="font-russo text-[1.55rem] tracking-[-0.04em] text-background sm:text-[2rem]">
-          POWERPRO
-        </p>
-        <p className="mt-1 font-roboto text-[0.62rem] font-bold tracking-[0.34em] text-primary sm:text-[0.78rem]">
-          CONTRACTORS
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function Footer() {
   return (
     <footer className="mt-24 bg-card text-background">
       <div className="mx-auto grid w-[95%] max-w-7xl gap-10 py-14 md:grid-cols-[1.35fr_0.7fr_0.95fr] md:gap-12">
         <div className="max-w-[40rem] text-center md:text-left">
           <Link href="/" className="inline-flex justify-center md:inline-block">
-            <FooterLogo />
+            <BrandLogo />
           </Link>
 
           <p className="mx-auto mt-6 max-w-[42ch] font-roboto text-base leading-7 text-background/72 md:mx-0">
@@ -46,7 +26,7 @@ export default function Footer() {
           </p>
 
           <p className="mt-4 font-russo text-lg text-primary">
-            Your Property, Our Property
+            Your Property, Our Priority
           </p>
         </div>
 

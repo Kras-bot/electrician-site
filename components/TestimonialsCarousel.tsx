@@ -16,7 +16,7 @@ function RatingStars({ rating }: { rating: number }) {
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}
-          className={`h-5 w-5 ${index < Math.round(rating) ? "fill-current" : ""}`}
+          className={`h-4 w-4 sm:h-5 sm:w-5 ${index < Math.round(rating) ? "fill-current" : ""}`}
           strokeWidth={1.75}
           aria-hidden="true"
         />
@@ -28,7 +28,7 @@ function RatingStars({ rating }: { rating: number }) {
 
 export default function TestimonialsCarousel({
   testimonials,
-  googleReviewsUrl = "#",
+  googleReviewsUrl = "https://share.google/ogkXlZ5OJujnWrEdO",
 }: TestimonialsCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -56,10 +56,10 @@ export default function TestimonialsCarousel({
   }, [emblaApi]);
 
   return (
-    <section className="bg-card py-24 text-background">
+    <section className="bg-card py-16 text-background sm:py-24">
       <div className="mx-auto w-[95%] max-w-7xl">
-        <div className="mb-12 text-center">
-          <h2 className="font-russo text-4xl text-background sm:text-5xl">
+        <div className="mb-8 text-center sm:mb-12">
+          <h2 className="font-russo text-3xl text-background sm:text-5xl">
             Our Testimonials
           </h2>
         </div>
@@ -92,23 +92,23 @@ export default function TestimonialsCarousel({
                   key={testimonial.id}
                   className="min-w-0 flex-[0_0_100%] md:flex-[0_0_calc((100%-2rem)/2)] xl:flex-[0_0_calc((100%-4rem)/3)]"
                 >
-                  <article className="flex h-full min-h-[320px] flex-col px-1">
+                  <article className="flex h-full min-h-[260px] flex-col px-1 sm:min-h-[320px]">
                     <RatingStars rating={testimonial.rating} />
 
                     <p
-                      className="mt-8 line-clamp-6 overflow-hidden font-roboto text-[1.1rem] leading-9 text-background/86"
+                      className="mt-5 line-clamp-6 overflow-hidden font-roboto text-base leading-7 text-background/86 sm:mt-8 sm:text-[1.1rem] sm:leading-9"
                       title={testimonial.reviewText}
                     >
                       {testimonial.reviewText}
                     </p>
 
-                    <div className="mt-8">
-                      <p className="font-roboto text-xl font-semibold text-background">
+                    <div className="mt-6 sm:mt-8">
+                      <p className="font-roboto text-lg font-semibold text-background sm:text-xl">
                         - {testimonial.authorName}
                       </p>
 
                       {(testimonial.location || testimonial.serviceLabel) && (
-                        <p className="mt-2 font-roboto text-sm text-background/58">
+                        <p className="mt-1.5 font-roboto text-xs text-background/58 sm:mt-2 sm:text-sm">
                           {[testimonial.location, testimonial.serviceLabel]
                             .filter(Boolean)
                             .join(" | ")}
@@ -121,37 +121,37 @@ export default function TestimonialsCarousel({
             </div>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-3 xl:hidden">
+          <div className="mt-6 flex items-center justify-center gap-2.5 sm:mt-8 sm:gap-3 xl:hidden">
             <button
               type="button"
               onClick={() => emblaApi?.scrollPrev()}
               disabled={!canScrollPrev}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-background/15 text-background transition disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-background/15 text-background transition disabled:cursor-not-allowed disabled:opacity-30 sm:h-12 sm:w-12"
               aria-label="Previous testimonial"
             >
-              <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
+              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.75} />
             </button>
             <button
               type="button"
               onClick={() => emblaApi?.scrollNext()}
               disabled={!canScrollNext}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-background/15 text-background transition disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-background/15 text-background transition disabled:cursor-not-allowed disabled:opacity-30 sm:h-12 sm:w-12"
               aria-label="Next testimonial"
             >
-              <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
+              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-8 flex justify-center sm:mt-12">
           <a
             href={googleReviewsUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-[#FFD21E] px-8 py-4 font-roboto text-lg font-semibold text-foreground transition hover:bg-[#F4C542]"
+            className="inline-flex items-center justify-center gap-2.5 bg-[#FFD21E] px-6 py-3.5 font-roboto text-base font-semibold text-foreground transition hover:bg-[#F4C542] sm:gap-3 sm:px-8 sm:py-4 sm:text-lg"
           >
             <span>See More Reviews On Google</span>
-            <span className="text-2xl leading-none">G</span>
+            <span className="text-xl leading-none sm:text-2xl">G</span>
           </a>
         </div>
       </div>

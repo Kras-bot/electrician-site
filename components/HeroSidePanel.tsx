@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, FileText, Star } from "lucide-react";
 
-const googleReviewsHref = "#";
+const googleReviewsHref = "https://share.google/ogkXlZ5OJujnWrEdO";
 
 export default function HeroSidePanel() {
   return (
@@ -53,7 +53,7 @@ export default function HeroSidePanel() {
           </Link>
 
           <Link
-            href="/contact-us"
+            href="/request-a-quote"
             className="group flex items-center justify-between rounded-sm bg-primary px-5 py-4 transition hover:bg-primary/90"
           >
             <div className="flex items-center gap-4">
