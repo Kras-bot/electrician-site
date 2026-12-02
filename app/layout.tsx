@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import FloatingContactWidgets from "@/components/FloatingContactWidgets";
 import Navbar from "@/components/Navbar";
+import PageMotion from "@/components/PageMotion";
 import {
   defaultOgImage,
   defaultSiteDescription,
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
   title: {
-    default: `${siteName} | ${defaultSiteTitle}`,
-    template: `${siteName} | %s`,
+    default: `${defaultSiteTitle} | ${siteName}`,
+    template: `%s | ${siteName}`,
   },
   description: defaultSiteDescription,
   keywords: [
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: "/Icons/energy-bolt.svg",
-    shortcut: "/Icons/energy-bolt.svg",
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
   },
   robots: {
     index: true,
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "/",
     siteName,
-    title: `${siteName} | ${defaultSiteTitle}`,
+    title: `${defaultSiteTitle} | ${siteName}`,
     description: defaultSiteDescription,
     images: [
       {
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | ${defaultSiteTitle}`,
+    title: `${defaultSiteTitle} | ${siteName}`,
     description: defaultSiteDescription,
     images: [defaultOgImage],
   },
@@ -123,8 +124,11 @@ export default function RootLayout({
         className={`${inter.variable} ${cinzel.variable} ${russo.variable} ${roboto.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <div className="flex min-h-screen flex-col">
+          <div className="wire" aria-hidden="true"><i/><b/></div>
+          <a href="#main" className="skip">Skip to content</a>
           <Navbar />
           <div className="flex-1">{children}</div>
+          <PageMotion />
           <FloatingContactWidgets />
           <Footer />
         </div>

@@ -1,158 +1,87 @@
 import type { Metadata } from "next";
-import Button from "@/components/Button";
-import CertificationsBanner from "@/components/CertificationsBanner";
-import FaqSection from "@/components/FaqSection";
-import HeroBackground from "@/components/HeroBackground";
-import HeroHeadline from "@/components/HeroHeadline";
-import HeroSidePanel from "@/components/HeroSidePanel";
-import ProjectsGallery from "@/components/ProjectsGallery";
-import ServiceAreasSection from "@/components/ServiceAreasSection";
-import ServicesCarousel from "@/components/ServicesCarousel";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, CheckCircle2, Clock3, ShieldCheck, Star, Wrench } from "lucide-react";
+import QuoteRequestForm from "@/components/QuoteRequestForm";
+import ServiceCardGrid from "@/components/ServiceCardGrid";
+import LocationLinks from "@/components/LocationLinks";
 import StructuredData from "@/components/StructuredData";
-import TestimonialsCarousel from "@/components/TestimonialsCarousel";
-import WhyChooseUsSection from "@/components/WhyChooseUsSection";
-import { certifications } from "@/data/certifications";
-import { phoneHref, phoneNumber } from "@/data/contact";
-import { faqs } from "@/data/faqs";
-import { projects } from "@/data/projects";
-import { serviceAreas } from "@/data/serviceAreas";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
-import { whyUsItems } from "@/data/whyUs";
+import { certifications } from "@/data/certifications";
+import { faqs } from "@/data/faqs";
+import { phoneHref, phoneNumber, googleReviewsUrl } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildElectricianSchema, buildFaqSchema, buildWebsiteSchema } from "@/lib/schema";
-import { Clock3, MapPin, Phone, Star } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Electrician in Luton",
-  description:
-    "PowerPro Contractors provides electrical repairs, installations, inspections, rewires, and same-day electrician callouts in Luton and surrounding areas.",
+  title: "Electricians in Luton | Open 24/7",
+  description: "Local electricians in Luton, open 24/7 with same-day callouts. EICRs, consumer units, rewires and repairs. Free quotes. Call 07932 498216.",
   path: "/",
-  keywords: [
-    "electrician in Luton",
-    "Luton electrician",
-    "domestic electrician Luton",
-    "same day electrician Luton",
-    "electrical repairs Luton",
-    "electrical installations Luton",
-  ],
+  keywords: ["electricians in Luton", "electrician Luton", "emergency electrician Luton", "EICR Luton", "electrical repairs Luton", "consumer unit changes Luton"],
 });
 
+const benefits = [
+  { title: "Same-day callouts", text: "Open 24/7. Most callouts in Luton are reached the same day.", Icon: Clock3 },
+  { title: "Safe and insured", text: "Work carried out to BS 7671 wiring regulations, with appropriate testing and certification.", Icon: ShieldCheck },
+  { title: "Clear quotes", text: "A clear written price before planned work starts, with no hidden extras.", Icon: CheckCircle2 },
+  { title: "Testing and certificates", text: "EICRs, installation certificates and the right paperwork for completed work.", Icon: Star },
+  { title: "Homes and landlords", text: "Support for homeowners, landlords, letting agents and HMOs.", Icon: Wrench },
+  { title: "Tidy, careful work", text: "Respectful workmanship, clear communication and a tidy finish.", Icon: CheckCircle2 },
+];
+
 export default function Home() {
-  return (
-    <main className="relative">
-      <StructuredData
-        data={[buildWebsiteSchema(), buildElectricianSchema(), buildFaqSchema(faqs)]}
-      />
-      <div className="relative">
-        <div className="relative overflow-hidden">
-          <HeroBackground />
-          <section className="relative z-10 flex flex-col text-nowrap
-                            min-h-[clamp(285px,84vw,760px)] sm:min-h-160 md:min-h-150 lg:min-h-130
-                            ">
-          <div className="hero-intro-fade relative z-10 flex flex-col mt-[clamp(50px,10vw,5rem)] mx-auto w-[92%] max-w-400
-          lg:gap-10 gap-5
-          ">
-            <div className="flex flex-col gap-5">
-            <p className="font-cinzel text-[clamp(15px,4.2vw,1.4rem)]">Licensed & Insured in the UK</p>
-            <HeroHeadline />
-            <p className="flex flex-col font-roboto font-light text-[clamp(10px,2.5vw,1.2rem)]">
-              Get safe, reliable electrical work from experienced professionals who show 
-              <br />
-              up on time and get the job done right.
-            </p>
+  return <>
+    <StructuredData data={[buildWebsiteSchema(), buildElectricianSchema(), buildFaqSchema(faqs)]}/>
+    <main id="main">
+      <section className="hero">
+        <svg className="hero-bolt" viewBox="0 0 62 100" aria-hidden="true"><path d="M57.6 2 4 55 53.6 41 31 40.4ZM19 55.4 52 44 2 95.6 28 55.4Z"/></svg>
+        <div className="wrap">
+          <div className="hero-copy">
+            <p className="trust">Licensed and insured · 5-star Google rated</p>
+            <h1><span className="line"><span>Electricians</span></span><span className="line"><span>in Luton</span></span></h1>
+            <div className="underline"/>
+            <p className="pitch">Affordable, trusted and reliable. Experienced professionals who turn up on time, do the job properly and leave your home tidy.</p>
+            <div className="stats">
+              <div><strong>24/7</strong><span>Open every day</span></div>
+              <div><strong>5 <span className="star">★</span></strong><span>Rated on Google</span></div>
+              <div><strong>Same day</strong><span>Callouts available</span></div>
             </div>
-
-            <Button />
+            <address className="nap"><strong>PowerPro Contractors Ltd</strong><br/><a href={phoneHref}>{phoneNumber}</a><br/><a href="mailto:powerprocontractors@gmail.com">powerprocontractors@gmail.com</a></address>
           </div>
-
-          <div className="pointer-events-none absolute inset-0 z-10 hidden 2xl:block">
-            <div className="relative mx-auto h-full w-[90%] max-w-400">
-              <div className="pointer-events-auto absolute right-[8%] top-1/2 -translate-y-1/2">
-                <HeroSidePanel />
-              </div>
-            </div>
-          </div>
-          </section>
-
-        <section className="relative z-10 mt-2 sm:mt-0">
-          <div className="mx-auto grid w-[90%] max-w-400 overflow-hidden bg-card text-white shadow-xl md:min-h-[14rem] md:grid-cols-[1.05fr_1.45fr]">
-            <div className="order-2 flex items-center bg-card px-4 py-6 sm:px-6 sm:py-8 lg:px-10 xl:px-14 md:order-1">
-              <div className="grid w-full grid-cols-3 gap-3 sm:gap-4 lg:gap-6 xl:gap-8">
-                <div className="group flex flex-col items-center text-center transition-transform duration-300 ease-out hover:scale-105">
-                    <MapPin className="h-7 w-7 text-primary transition-transform duration-300 ease-out group-hover:scale-110 sm:h-8 sm:w-8 lg:h-10 lg:w-10 xl:h-12 xl:w-12" strokeWidth={1.9} />
-                    <p className="mt-3 font-russo text-lg leading-none text-white sm:mt-4 sm:text-xl lg:text-2xl xl:text-[2rem]">
-                      Luton
-                    </p>
-                    <p className="mt-1 font-roboto text-[10px] uppercase tracking-[0.12em] text-white/72 sm:mt-2 sm:text-xs lg:text-sm xl:text-base">
-                      Local Area
-                    </p>
-                  </div>
-
-                  <div className="group flex flex-col items-center text-center transition-transform duration-300 ease-out hover:scale-105">
-                    <Star
-                      className="h-7 w-7 fill-primary text-primary transition-transform duration-300 ease-out group-hover:scale-110 sm:h-8 sm:w-8 lg:h-10 lg:w-10 xl:h-12 xl:w-12"
-                      strokeWidth={1.9}
-                    />
-                    <p className="mt-3 font-russo text-lg leading-none text-white sm:mt-4 sm:text-xl lg:text-2xl xl:text-[2rem]">
-                      5 Star
-                    </p>
-                    <p className="mt-1 font-roboto text-[10px] uppercase tracking-[0.12em] text-white/72 sm:mt-2 sm:text-xs lg:text-sm xl:text-base">
-                      Google Rated
-                    </p>
-                  </div>
-
-                  <div className="group flex flex-col items-center text-center transition-transform duration-300 ease-out hover:scale-105">
-                    <Clock3
-                      className="h-7 w-7 text-primary transition-transform duration-300 ease-out group-hover:scale-110 sm:h-8 sm:w-8 lg:h-10 lg:w-10 xl:h-12 xl:w-12"
-                      strokeWidth={1.9}
-                    />
-                    <p className="mt-3 font-russo text-sm leading-tight text-white sm:mt-4 sm:text-base lg:text-lg xl:text-xl">
-                      Same-Day
-                      <br />
-                      Slots
-                    </p>
-                    <p className="mt-1 font-roboto text-[10px] uppercase tracking-[0.12em] text-white/72 sm:mt-2 sm:text-xs lg:text-sm xl:text-base">
-                      Available
-                    </p>
-                  </div>
-                </div>
-              </div>
-            
-              <div className="order-1 flex flex-col items-center justify-center px-6 py-8 text-center sm:px-8 lg:px-10 xl:px-14 md:order-2">
-                <a
-                  href={phoneHref}
-                  className="group order-1 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm text-white transition hover:bg-primary/90 sm:gap-3 sm:text-base md:order-2 lg:px-9 lg:py-4"
-                >
-                  <Phone
-                    className="h-4 w-4 transition-transform duration-300 ease-out group-hover:scale-130 group-hover:-rotate-12 sm:h-5 sm:w-5"
-                    strokeWidth={2.1}
-                  />
-                  <span>Call Us Now</span>
-                </a>
-                <p className="order-2 mt-5 font-russo text-primary text-[clamp(1.6rem,3.6vw,4.2rem)] whitespace-nowrap md:order-1 md:mt-0">
-                  {phoneNumber}
-                </p>
-              </div>
-            </div>
-          </section>
+          <QuoteRequestForm town="Luton"/>
         </div>
+      </section>
 
-        <CertificationsBanner certifications={certifications} />
+      <section className="accred"><div className="wrap">
+        <p>Accredited and registered with</p>
+        <ul>{certifications.map((cert) => <li key={cert.name}><Image src={cert.imageSrc} alt={cert.name} width={140} height={58} className="cert-logo"/></li>)}</ul>
+      </div></section>
 
-        <ServicesCarousel services={services} />
+      <section className="section" id="services"><div className="wrap">
+        <div className="head"><div><p className="kicker">What we do</p><h2 className="power">Electrical services</h2></div><Link className="textlink" href="/electrical-services">See all services <ArrowUpRight size={16}/></Link></div>
+        <ServiceCardGrid services={services}/>
+      </div></section>
 
-        <ServiceAreasSection areas={serviceAreas} />
+      <section className="section dark"><div className="wrap">
+        <div className="head"><div><p className="kicker">Why PowerPro</p><h2 className="power">Work done properly, first time</h2></div><p className="lead">A local electrician you can rely on, whether it&apos;s an urgent fault or a full rewire.</p></div>
+        <ul className="why">{benefits.map(({title,text,Icon}) => <li key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      </div></section>
 
-        <WhyChooseUsSection items={whyUsItems} />
+      <section className="section"><div className="wrap areas-grid">
+        <div><p className="kicker">Areas we cover</p><h2 className="h2 power">Luton and 11 towns around it</h2><p className="lead" style={{marginTop:18}}>Choose your town to see the services we do most there and the postcodes we cover.</p></div>
+        <LocationLinks/>
+      </div></section>
 
-        <FaqSection faqs={faqs} />
+      <section className="section silver"><div className="wrap">
+        <div className="head"><div><p className="kicker">Reviews</p><h2 className="power">What customers say</h2></div><a className="gbadge" href={googleReviewsUrl} target="_blank" rel="noreferrer"><strong>5.0 <span className="star">★</span></strong><span>Read all reviews on Google</span></a></div>
+        <ul className="reviews">{testimonials.slice(0,3).map((review) => <li key={review.id}><div className="stars" aria-label="5 out of 5 stars">{Array.from({length:review.rating}).map((_,i)=><Star key={i} fill="currentColor"/>)}</div><blockquote>“{review.reviewText}”</blockquote><cite>{review.authorName}<span>Google review</span></cite></li>)}</ul>
+      </div></section>
 
-        <TestimonialsCarousel testimonials={testimonials} />
-
-        <ProjectsGallery projects={projects} />
-
-      </div>
+      <section className="section"><div className="wrap faq-grid">
+        <div><p className="kicker">FAQ</p><h2 className="h2 power">Questions people ask us</h2><p style={{marginTop:18,color:"var(--muted)"}}>Something else? Call <a href={phoneHref}>{phoneNumber}</a>.</p></div>
+        <div className="faq">{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><div className="ans">{faq.answer}</div></details>)}</div>
+      </div></section>
     </main>
-  );
+  </>;
 }
