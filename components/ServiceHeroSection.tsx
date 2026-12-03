@@ -30,7 +30,7 @@ export default function ServiceHeroSection({
     <section className="relative -mt-20 pt-20">
       <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
         <Image
-          src="/Images/powerlines.avif"
+          src="/Images/electrician_at_work_wiring.webp"
           alt=""
           fill
           onLoad={() => setBannerLoaded(true)}

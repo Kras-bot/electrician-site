@@ -140,13 +140,6 @@ export default function FloatingContactWidgets() {
           }}
         >
           <FaWhatsapp aria-hidden="true" />
-          <span
-            className="wa-badge"
-            style={{ display: "grid", placeItems: "center", lineHeight: 1 }}
-            aria-hidden="true"
-          >
-            1
-          </span>
         </button>
         <span className="wa-tip" aria-hidden="true">Chat with us on WhatsApp</span>
       </div>

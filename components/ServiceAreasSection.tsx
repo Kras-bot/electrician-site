@@ -88,8 +88,8 @@ export default function ServiceAreasSection({
         className="overflow-hidden rounded-sm shadow-[0_18px_50px_rgba(0,0,0,0.16)]"
       >
         <Image
-          src="/Images/luton-map.png"
-          alt="Map showing Luton and nearby service areas"
+          src="/Images/outdoor_garden_lights.webp"
+          alt="Outdoor lighting at a residential property"
           width={4000}
           height={2670}
           className="h-[220px] w-full object-cover sm:h-[460px] xl:h-[560px]"

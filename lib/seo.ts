@@ -7,7 +7,7 @@ export const siteUrl =
 export const defaultOgImage = "/Icons/Share-Image.png";
 export const defaultSiteTitle = "Electricians in Luton | Open 24/7";
 export const defaultSiteDescription =
-  "PowerPro Contractors provides electrical repairs, rewires, inspections, installations, consumer unit upgrades, and same-day electrician callouts in Luton and nearby areas.";
+  "PowerPro Contractors provides electrical repairs, rewires, inspections, installations, EV charger installation, consumer unit upgrades, and same-day electrician callouts in Luton and nearby areas.";
 
 type BuildPageMetadataOptions = {
   title: string;

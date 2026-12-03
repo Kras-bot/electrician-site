@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import electricianWorkingImage from "@/public/Images/electrician-working.jpg";
-import lightBulbsImage from "@/public/Images/light-bulbs.jpg";
+import electricianWorkingImage from "@/public/Images/electrician_at_work.webp";
+import lightBulbsImage from "@/public/Images/indoor_ceiling_lights.webp";
 
 type LoadedImageKey = "mobile" | "desktop" | "accent";
 

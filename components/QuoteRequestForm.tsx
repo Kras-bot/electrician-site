@@ -8,12 +8,14 @@ const services = [
   "EICR landlord inspection",
   "Consumer unit changes",
   "Rewires",
+  "EV charger installation",
   "PAT testing",
   "Fault finding and repairs",
   "Electrical installation",
   "Garden and external power",
   "CCTV",
   "Emergency lighting and smoke alarms",
+  "Emergency callout",
   "Other / not sure",
 ];
 
@@ -76,7 +78,7 @@ export default function QuoteRequestForm({
           <p className="sub">{subtitle}</p>
           <form className="quote-form" name={formName} method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit}>
             <input type="hidden" name="form-name" value={formName}/>
-            <div className="hp" aria-hidden="true"><label>Leave this blank<input name="bot-field" tabIndex={-1} autoComplete="off"/></label></div>
+            <div className="hp" aria-hidden="true" hidden><label>Leave this blank<input name="bot-field" tabIndex={-1} autoComplete="off"/></label></div>
             <div className="field">
               <label htmlFor={`quote-name-${town.replace(/\W/g, "-")}`}>Name</label>
               <input id={`quote-name-${town.replace(/\W/g, "-")}`} name="name" type="text" autoComplete="name" required/>

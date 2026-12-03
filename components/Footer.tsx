@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
-import { phoneHref, phoneNumber } from "@/data/contact";
+import { Facebook, Instagram, Phone } from "lucide-react";
+import {
+  facebookUrl,
+  instagramUrl,
+  companyNumber,
+  registeredOfficeAddress,
+  phoneHref,
+  phoneNumber,
+} from "@/data/contact";
 import { services } from "@/data/services";
 import { locationPages, locationHref } from "@/data/locationPages";
 
@@ -13,7 +20,11 @@ export default function Footer() {
           <div>
             <Link className="brand flogo" href="/" aria-label="PowerPro Contractors home"><svg className="bolt" viewBox="0 0 62 100" aria-hidden="true"><path fill="#E1251B" d="M57.6 2 4 55 53.6 41 31 40.4Z"/><path fill="#C0C8CF" d="M19 55.4 52 44 2 95.6 28 55.4Z"/></svg><span className="word"><b>POWER PRO</b><small>CONTRACTORS</small></span></Link>
             <p className="tag">Your property, our priority.</p>
-            <address>PowerPro Contractors Ltd<br/><a href={phoneHref}>{phoneNumber}</a><br/><a href="mailto:powerprocontractors@gmail.com">powerprocontractors@gmail.com</a><br/>Open 24 hours, 7 days a week</address>
+            <address>PowerPro Contractors Ltd<br/>Company number: {companyNumber}<br/>Registered office: {registeredOfficeAddress}<br/><a href={phoneHref}>{phoneNumber}</a><br/><a href="mailto:powerprocontractors@gmail.com">powerprocontractors@gmail.com</a><br/>Open 24 hours, 7 days a week</address>
+            <div className="footer-socials" aria-label="Follow PowerPro Contractors">
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="PowerPro Contractors on Instagram"><Instagram aria-hidden="true"/> Instagram</a>
+              <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="PowerPro Contractors on Facebook"><Facebook aria-hidden="true"/> Facebook</a>
+            </div>
           </div>
           <div><h3>Services</h3><ul>{services.map(s => <li key={s.slug}><Link href={`/electrical-services/${s.slug}`}>{s.title}</Link></li>)}</ul></div>
           <div><h3>Areas</h3><ul>{locationPages.map(l => <li key={l.slug}><Link href={locationHref(l)}>{l.name}</Link></li>)}</ul></div>

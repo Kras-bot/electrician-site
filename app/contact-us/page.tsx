@@ -3,7 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import QuoteRequestForm from "@/components/QuoteRequestForm";
 import StructuredData from "@/components/StructuredData";
-import { phoneHref, phoneNumber, whatsappHref } from "@/data/contact";
+import {
+  companyNumber,
+  phoneHref,
+  phoneNumber,
+  registeredOfficeAddress,
+  whatsappHref,
+} from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
@@ -26,7 +32,7 @@ export default function ContactUsPage() {
           <a href="mailto:powerprocontractors@gmail.com"><span>Email</span><strong>powerprocontractors@gmail.com</strong></a>
           <div><span>Opening hours</span><strong>Open 24/7</strong></div>
         </div>
-        <address className="contact-address"><strong>PowerPro Contractors Ltd</strong><br/>Luton, Bedfordshire<br/><a href={phoneHref}>{phoneNumber}</a></address>
+        <address className="contact-address"><strong>PowerPro Contractors Ltd</strong><br/>Company number: {companyNumber}<br/>Registered office: {registeredOfficeAddress}<br/><a href={phoneHref}>{phoneNumber}</a></address>
         <iframe className="map" src="https://www.google.com/maps?q=Luton%2C%20Bedfordshire&output=embed" title="Map showing Luton, Bedfordshire" loading="lazy"/>
       </div>
       <div className="contact-form-column">

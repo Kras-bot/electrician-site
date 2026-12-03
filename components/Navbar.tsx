@@ -3,8 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Phone } from "lucide-react";
-import { phoneHref, phoneNumber } from "@/data/contact";
+import { Facebook, Instagram, Phone } from "lucide-react";
+import {
+  facebookUrl,
+  instagramUrl,
+  phoneHref,
+  phoneNumber,
+} from "@/data/contact";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -15,6 +20,10 @@ export default function Navbar() {
         <div className="wrap">
           <ul><li className="live">Open 24/7</li><li>Same-day callouts</li><li>Licensed and insured</li></ul>
           <div className="contact"><a href={phoneHref}>Call {phoneNumber}</a><a href="mailto:powerprocontractors@gmail.com">powerprocontractors@gmail.com</a></div>
+          <nav className="topbar-social" aria-label="Follow PowerPro Contractors">
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="PowerPro Contractors on Instagram"><Instagram aria-hidden="true"/></a>
+            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="PowerPro Contractors on Facebook"><Facebook aria-hidden="true"/></a>
+          </nav>
         </div>
       </div>
       <header className={`site-header ${open ? "menu-open" : ""}`}>
