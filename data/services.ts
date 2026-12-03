@@ -7,6 +7,8 @@ export type Service = {
   slug: string;
   title: string;
   imageSrc: string;
+  startingPrice?: string;
+  startingPriceLabel?: string;
   description: string;
   metaDescription: string;
   intro: string;
@@ -19,7 +21,9 @@ export const services: Service[] = [
   {
     slug: "eicr-landlord-inspection",
     title: "EICR Landlord Inspection",
-    imageSrc: "/Images/services/electrical-inspection.jpg",
+    imageSrc: "/Images/electrical_box_wiring.webp",
+    startingPrice: "£99",
+    startingPriceLabel: "EICR inspections",
     description:
       "Landlord EICR inspections carried out clearly and professionally to help keep rental properties safe and compliant.",
     metaDescription:
@@ -57,7 +61,9 @@ export const services: Service[] = [
   {
     slug: "consumer-unit-changes",
     title: "Consumer Unit Changes",
-    imageSrc: "/Images/services/consumer-unit.jpg",
+    imageSrc: "/Images/electrical_box_wiring_2.webp",
+    startingPrice: "£300",
+    startingPriceLabel: "Fuseboard changes",
     description:
       "Consumer unit replacements and upgrades completed to improve protection, reliability, and overall safety.",
     metaDescription:
@@ -90,12 +96,15 @@ export const services: Service[] = [
       "eicr-landlord-inspection",
       "fault-finding-and-repairs",
       "rewires",
+      "ev-charger-installation",
     ],
   },
   {
     slug: "rewires",
     title: "Rewires",
-    imageSrc: "/Images/services/electrical-rewire.jpg",
+    imageSrc: "/Images/electrician_at_work_wiring.webp",
+    startingPrice: "£2,789",
+    startingPriceLabel: "House rewires",
     description:
       "Partial and full rewires for older properties, renovations, and installations that no longer meet modern standards.",
     metaDescription:
@@ -131,9 +140,47 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "ev-charger-installation",
+    title: "EV Charger Installation",
+    imageSrc: "/Images/EV_charger_installation.webp",
+    description:
+      "Home EV charger installations planned around your vehicle, property, and existing electrical supply.",
+    metaDescription:
+      "Home EV charger installation in Luton and nearby areas. Arrange an assessment and a clear quote for your property.",
+    intro:
+      "Choosing where to install a home charger depends on your parking, the route for the cable, and the condition and capacity of the existing electrical installation. We can assess the property and explain the options before work is agreed.",
+    highlights: [
+      "Home EV charger installation enquiries",
+      "Charger position and cable route planned around your property",
+      "Existing electrical supply considered before installation",
+      "Clear quote provided before any planned work begins",
+    ],
+    sections: [
+      {
+        title: "Home EV charger installations in Luton",
+        paragraphs: [
+          "A home charger makes it easier to charge an electric vehicle where you park. The right setup depends on the property layout, the vehicle and charger, and how the existing electrical supply can support the installation.",
+          "We discuss the proposed location and cable route with you, then review the electrical installation before confirming the work. If any additional electrical improvements are needed, these can be explained and quoted before you decide how to proceed.",
+        ],
+      },
+      {
+        title: "Planning a charger installation",
+        paragraphs: [
+          "Before installation, it helps to know where the vehicle is normally parked, how far that is from the electrical supply, and whether there are access or cable-routing constraints. Sharing these details when you request a quote can help us understand the job.",
+          "Contact PowerPro Contractors with your postcode and a brief description of the property. We will confirm availability in your area and discuss the next steps for an assessment and quote.",
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "consumer-unit-changes",
+      "electrical-installation",
+      "garden-and-external-power",
+    ],
+  },
+  {
     slug: "pat-testing",
     title: "PAT Testing",
-    imageSrc: "/Images/services/PAT-testing.jpg",
+    imageSrc: "/Images/oven_open.webp",
     description:
       "Portable appliance testing for workplaces, landlords, and commercial settings with organised reporting.",
     metaDescription:
@@ -171,7 +218,7 @@ export const services: Service[] = [
   {
     slug: "fault-finding-and-repairs",
     title: "Fault Finding and Repairs",
-    imageSrc: "/Images/services/fault-finding.jpg",
+    imageSrc: "/Images/electrical_box_wiring_3.webp",
     description:
       "Fault finding and electrical repairs for tripping circuits, loss of power, damaged fittings, and recurring issues.",
     metaDescription:
@@ -209,7 +256,7 @@ export const services: Service[] = [
   {
     slug: "electrical-installation",
     title: "Electrical Installation",
-    imageSrc: "/Images/services/electrical-inspection.jpg",
+    imageSrc: "/Images/kitchen_countertop_electrical_sockets.webp",
     description:
       "General electrical installation work completed safely and neatly for homes, rental properties, and businesses.",
     metaDescription:
@@ -242,12 +289,13 @@ export const services: Service[] = [
       "rewires",
       "garden-and-external-power",
       "consumer-unit-changes",
+      "ev-charger-installation",
     ],
   },
   {
     slug: "garden-and-external-power",
     title: "Garden and External Power",
-    imageSrc: "/Images/services/garden-lighting.jpg",
+    imageSrc: "/Images/outdoor_garden_lights.webp",
     description:
       "Outdoor sockets, garden power, and external electrical supplies installed for convenience, lighting, and equipment use.",
     metaDescription:
@@ -285,7 +333,7 @@ export const services: Service[] = [
   {
     slug: "cctv",
     title: "CCTV",
-    imageSrc: "/Images/services/home-cctv.jpg",
+    imageSrc: "/Images/indoor_camera.webp",
     description:
       "CCTV installation to improve property security with practical positioning, tidy cabling, and dependable setup.",
     metaDescription:
@@ -323,7 +371,7 @@ export const services: Service[] = [
   {
     slug: "emergency-lighting-and-smoke-alarm-hmo-compliance",
     title: "Emergency Lighting and Smoke Alarm HMO Compliance",
-    imageSrc: "/Images/services/smoke-alarm.jpg",
+    imageSrc: "/Images/outdoor_lighting.webp",
     description:
       "Emergency lighting and smoke alarm installations designed to support HMO safety requirements and compliance needs.",
     metaDescription:

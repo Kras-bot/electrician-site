@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const siteName = "PowerPro Contractors";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://powerprocontractors.co.uk";
+  "https://www.powerprocontractors.co.uk";
 export const defaultOgImage = "/Icons/Share-Image.png";
-export const defaultSiteTitle = "Electrician in Luton";
+export const defaultSiteTitle = "Electricians in Luton | Open 24/7";
 export const defaultSiteDescription =
-  "PowerPro Contractors provides electrical repairs, rewires, inspections, installations, consumer unit upgrades, and same-day electrician callouts in Luton and nearby areas.";
+  "PowerPro Contractors provides electrical repairs, rewires, inspections, installations, EV charger installation, consumer unit upgrades, and same-day electrician callouts in Luton and nearby areas.";
 
 type BuildPageMetadataOptions = {
   title: string;
@@ -24,7 +24,7 @@ export function buildPageMetadata({
   image = defaultOgImage,
   keywords,
 }: BuildPageMetadataOptions): Metadata {
-  const pageTitle = `${siteName} | ${title}`;
+  const pageTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 
   return {
     title: {

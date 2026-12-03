@@ -1,22 +1,15 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Netlify Quote Form Blueprint</title>
-  </head>
+<html lang="en-GB">
+  <head><meta charset="utf-8"/><title>Netlify Quote Form Blueprint</title></head>
   <body>
-    <form
-      name="quote-request"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      hidden
-    >
-      <input type="hidden" name="form-name" value="quote-request" />
-      <input type="hidden" name="bot-field" />
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
+    <form name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="quote-request"/>
+      <input type="hidden" name="bot-field"/>
+      <input type="text" name="name"/>
+      <input type="tel" name="phone"/>
+      <input type="text" name="postcode"/>
+      <input type="text" name="service"/>
+      <input type="text" name="page-location"/>
       <textarea name="message"></textarea>
     </form>
   </body>

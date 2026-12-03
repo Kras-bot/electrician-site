@@ -1,186 +1,98 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import ServiceContentSections from "@/components/ServiceContentSections";
-import ServiceHeroSection from "@/components/ServiceHeroSection";
-import ServiceProcessSection from "@/components/ServiceProcessSection";
+import Image from "next/image";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import QuoteRequestForm from "@/components/QuoteRequestForm";
 import StructuredData from "@/components/StructuredData";
-import { ArrowRight } from "lucide-react";
-import { phoneHref, phoneNumber } from "@/data/contact";
+import { projects } from "@/data/projects";
 import { getServiceBySlug, services } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
 
-type ServicePageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
+type ServicePageProps = { params: Promise<{ slug: string }> };
+
+const serviceSeoTitles: Record<string, string> = {
+  "eicr-landlord-inspection": "EICR in Luton",
+  "consumer-unit-changes": "Consumer unit replacement in Luton",
+  rewires: "House rewire in Luton",
+  "ev-charger-installation": "EV charger installation in Luton",
+  "pat-testing": "PAT testing in Luton",
+  "fault-finding-and-repairs": "Electrical fault finding in Luton",
+  "electrical-installation": "Electrical installation in Luton",
+  "garden-and-external-power": "Outdoor electrics in Luton",
+  cctv: "CCTV installation in Luton",
+  "emergency-lighting-and-smoke-alarm-hmo-compliance":
+    "HMO fire alarm and emergency lighting in Luton",
 };
 
-const processSteps = [
-  {
-    step: "01",
-    title: "Consultation & Quote",
-    description:
-      "Tell us about the job and get a clear first quote based on what you need.",
-  },
-  {
-    step: "02",
-    title: "Scheduling & Planning",
-    description:
-      "We review the work needed, advise on the best route, and arrange a suitable time.",
-  },
-  {
-    step: "03",
-    title: "Service Execution",
-    description:
-      "The job is completed safely, neatly, and with the right testing where required.",
-  },
-  {
-    step: "04",
-    title: "Final Check",
-    description:
-      "We run through the result, confirm everything is in order, and explain any next steps.",
-  },
-];
-
 export function generateStaticParams() {
-  return services.map((service) => ({
-    slug: service.slug,
-  }));
+  return services.map((service) => ({ slug: service.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: ServicePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
-
-  if (!service) {
-    return buildPageMetadata({
-      title: "Electrical Services in Luton",
-      description:
-        "Browse electrical services in Luton including repairs, inspections, rewires, and electrical installations.",
-      path: "/electrical-services",
-    });
-  }
-
+  if (!service) return {};
   return buildPageMetadata({
-    title: `${service.title} in Luton`,
+    title: serviceSeoTitles[service.slug] ?? `${service.title} in Luton`,
     description: service.metaDescription,
     path: `/electrical-services/${service.slug}`,
     image: service.imageSrc,
-    keywords: [
-      `${service.title} Luton`,
-      `${service.title} in Luton`,
-      `electrician ${service.title.toLowerCase()} Luton`,
-      "domestic electrician Luton",
-    ],
+    keywords: [`${service.title} Luton`, `${service.title} in Luton`, `electrician ${service.title.toLowerCase()} Luton`, "domestic electrician Luton"],
   });
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
+  if (!service) notFound();
+  const relatedServices = services.filter((item) => service.relatedSlugs.includes(item.slug));
+  const serviceProjects = projects
+    .filter((project) => project.serviceSlugs.includes(service.slug))
+    .slice(0, 3);
 
-  if (!service) {
-    notFound();
-  }
-
-  const relatedServices = services.filter((item) =>
-    service.relatedSlugs.includes(item.slug)
-  );
-
-  return (
-    <main className="relative overflow-hidden py-20">
-      <StructuredData
-        data={[
-          buildBreadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Electrical Services", path: "/electrical-services" },
-            {
-              name: service.title,
-              path: `/electrical-services/${service.slug}`,
-            },
-          ]),
-          buildServiceSchema(service),
-        ]}
-      />
-      <ServiceHeroSection
-        title={service.title}
-        description={service.description}
-        intro={service.intro}
-        imageSrc={service.imageSrc}
-        phoneHref={phoneHref}
-        phoneNumber={phoneNumber}
-      />
-
-      <div className="mx-auto mt-10 w-[92%] max-w-6xl">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {service.highlights.map((highlight) => (
-            <article
-              key={highlight}
-              className="rounded-sm border border-foreground/10 bg-background px-5 py-5 transition duration-300 ease-out hover:-translate-y-2 hover:border-primary/25"
-            >
-              <div className="h-1.5 w-14 bg-primary" />
-              <p className="mt-4 font-roboto text-sm leading-6 text-foreground/76 sm:text-base sm:leading-7">
-                {highlight}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <ServiceProcessSection steps={processSteps} />
-
-        <ServiceContentSections sections={service.sections} />
-
-        <section className="mt-16 overflow-hidden rounded-sm bg-card text-background">
-          <div className="grid gap-8 px-6 py-8 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
-              <p className="font-russo text-sm uppercase tracking-[0.3em] text-primary">
-                Related Services
-              </p>
-              <h2 className="mt-3 font-russo text-3xl text-background sm:text-4xl">
-                Explore Related Electrical Services
-              </h2>
-              <p className="mt-4 max-w-[60ch] font-roboto text-sm leading-7 text-background/76 sm:text-base sm:leading-8">
-                If this service is part of a wider job, these pages will help
-                you plan the rest of the work more clearly.
-              </p>
-            </div>
-
-            <Link
-              href="/request-a-quote"
-              className="inline-flex items-center justify-center rounded-sm bg-primary px-6 py-4 font-russo text-base text-background transition hover:bg-primary/90"
-            >
-              Get a Free Quote
-            </Link>
-          </div>
-
-          <div className="grid gap-px bg-white/8 md:grid-cols-3">
-            {relatedServices.map((relatedService) => (
-              <Link
-                key={relatedService.slug}
-                href={`/electrical-services/${relatedService.slug}`}
-                className="group bg-card/96 px-6 py-6 transition hover:bg-card/82"
-              >
-                <p className="font-roboto text-sm uppercase tracking-[0.18em] text-primary">
-                  Related Service
-                </p>
-                <div className="mt-3 flex items-center justify-between gap-4">
-                  <p className="font-russo text-2xl leading-tight text-background">
-                    {relatedService.title}
-                  </p>
-                  <ArrowRight
-                    className="h-5 w-5 shrink-0 text-background/58 transition group-hover:text-primary"
-                    strokeWidth={2.1}
+  return <main id="main">
+    <StructuredData data={[buildBreadcrumbSchema([{name:"Home",path:"/"},{name:"Electrical Services",path:"/electrical-services"},{name:service.title,path:`/electrical-services/${service.slug}`}]),buildServiceSchema(service)]}/>
+    <section className="page-hero"><div className="wrap">
+      <p className="crumbs"><Link href="/">Home</Link> / <Link href="/electrical-services">Electrical services</Link> / {service.title}</p>
+      <p className="kicker">PowerPro Contractors · Electrical services</p>
+      <h1>{service.title} in Luton</h1>
+      <div className="underline"/>
+      <p className="pitch">{service.description}</p>
+      {service.startingPrice && (
+        <p className="service-starting-price">
+          <span>{service.startingPriceLabel}</span>
+          <strong>From {service.startingPrice}</strong>
+        </p>
+      )}
+      <div className="page-hero-actions"><Link className="btn btn-red" href="/request-a-quote">Get a free quote <ArrowUpRight/></Link><span className="textlink">Luton and surrounding areas</span></div>
+    </div></section>
+    <section className="section"><div className="wrap content-grid">
+      <article className="prose">
+        <h2>{service.title} in Luton</h2><p>{service.intro}</p>
+        <ul className="service-bullet-links">{service.highlights.map((highlight) => <li key={highlight}><span className="highlight-check"><CheckCircle2 size={18}/></span>{highlight}</li>)}</ul>
+        {service.sections.map((section) => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
+        {serviceProjects.length > 0 && (
+          <section aria-labelledby="recent-jobs-heading">
+            <h2 id="recent-jobs-heading">Recent jobs</h2>
+            <div className="photos service-project-grid">
+              {serviceProjects.map((project) => (
+                <figure className="photo-slot recent-job-photo" key={project.id}>
+                  <Image
+                    src={project.imageSrc}
+                    alt={project.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 33vw"
                   />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
-    </main>
-  );
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+        <h2>Areas we cover</h2><p>PowerPro Contractors is based in Luton and covers nearby towns including <Link href="/areas">the areas listed here</Link>. Contact us with your postcode to confirm availability.</p>
+      </article>
+      <aside className="aside"><QuoteRequestForm town="Luton"/><div className="panel"><h3>Other electrical services</h3><ul>{relatedServices.map((item)=><li key={item.slug}><Link href={`/electrical-services/${item.slug}`}>{item.title}<ArrowUpRight size={13}/></Link></li>)}</ul></div></aside>
+    </div></section>
+  </main>;
 }

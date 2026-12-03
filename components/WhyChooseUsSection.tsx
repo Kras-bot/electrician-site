@@ -127,7 +127,7 @@ export default function WhyChooseUsSection({
         className="h-[250px] overflow-hidden rounded-sm shadow-[0_18px_50px_rgba(0,0,0,0.16)] sm:h-[620px] xl:h-[720px] xl:self-start"
       >
         <Image
-          src="/Images/electrician-working-4.jpg"
+          src="/Images/electrician_at_work_wiring.webp"
           alt="Electrician carrying out electrical work"
           width={4000}
           height={2670}

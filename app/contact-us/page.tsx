@@ -1,133 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import QuoteRequestForm from "@/components/QuoteRequestForm";
 import StructuredData from "@/components/StructuredData";
-import { ArrowRight, MapPin, MessageSquare, Phone } from "lucide-react";
-import { phoneHref, phoneNumber, whatsappHref } from "@/data/contact";
-import { serviceAreas } from "@/data/serviceAreas";
-import { services } from "@/data/services";
+import {
+  companyNumber,
+  phoneHref,
+  phoneNumber,
+  registeredOfficeAddress,
+  whatsappHref,
+} from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact PowerPro Contractors",
-  description:
-    "Contact PowerPro Contractors for electrical quotes, repairs, installations, inspections, and domestic electrical work in Luton and surrounding areas.",
+  title: "Contact PowerPro Contractors | Electrician in Luton | 07932 498216",
+  description: "Contact PowerPro Contractors for electrical quotes, repairs, installations and inspections in Luton and nearby areas. Open 24/7. Call 07932 498216.",
   path: "/contact-us",
-  keywords: [
-    "contact electrician Luton",
-    "electrician phone number Luton",
-    "electrical quote Luton",
-    "WhatsApp electrician Luton",
-  ],
+  keywords: ["contact electrician Luton", "electrician phone number Luton", "electrical quote Luton"],
 });
 
 export default function ContactUsPage() {
-  return (
-    <main className="mx-auto w-[92%] max-w-6xl py-20">
-      <StructuredData
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact-us" },
-        ])}
-      />
-      <section className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-        <div>
-          <p className="font-russo text-sm uppercase tracking-[0.3em] text-primary">
-            Contact Us
-          </p>
-          <h1 className="mt-4 font-russo text-4xl text-foreground sm:text-5xl">
-            Book Electrical Work Or Ask For a Quote
-          </h1>
-          <p className="mt-6 max-w-[62ch] font-roboto text-base leading-8 text-foreground/78">
-            If you need fault finding, testing, rewires, consumer unit work, or
-            general electrical installations, get in touch and explain the job.
-            You can call directly for the fastest response or message on
-            WhatsApp with photos if that is easier.
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:max-w-[32rem]">
-            <a
-              href={phoneHref}
-              className="flex items-center justify-between rounded-sm border border-foreground/10 bg-background px-5 py-4 shadow-[0_10px_30px_rgba(43,49,69,0.06)] transition hover:border-primary/40"
-            >
-              <span className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-primary" strokeWidth={2.1} />
-                <span>
-                  <span className="block font-roboto text-xs uppercase tracking-[0.18em] text-foreground/50">
-                    Call
-                  </span>
-                  <span className="block font-russo text-2xl text-card">
-                    {phoneNumber}
-                  </span>
-                </span>
-              </span>
-              <ArrowRight className="h-5 w-5 text-primary" strokeWidth={2.1} />
-            </a>
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-between rounded-sm border border-foreground/10 bg-background px-5 py-4 shadow-[0_10px_30px_rgba(43,49,69,0.06)] transition hover:border-primary/40"
-            >
-              <span className="flex items-center gap-3">
-                <MessageSquare className="h-5 w-5 text-primary" strokeWidth={2.1} />
-                <span>
-                  <span className="block font-roboto text-xs uppercase tracking-[0.18em] text-foreground/50">
-                    WhatsApp
-                  </span>
-                  <span className="block font-russo text-2xl text-card">
-                    Send a Message
-                  </span>
-                </span>
-              </span>
-              <ArrowRight className="h-5 w-5 text-primary" strokeWidth={2.1} />
-            </a>
-          </div>
+  return <main id="main">
+    <StructuredData data={buildBreadcrumbSchema([{name:"Home",path:"/"},{name:"Contact",path:"/contact-us"}])}/>
+    <section className="page-hero contact-page-hero"><div className="wrap"><p className="crumbs"><Link href="/">Home</Link> / Contact</p><h1>Contact us</h1><div className="underline"/><p className="pitch">Open 24 hours, 7 days a week. Call for same-day callouts, or send a quote request.</p></div></section>
+    <section className="section"><div className="wrap contact-layout">
+      <div className="contact-info">
+        <div className="contact-cards">
+          <a href={phoneHref}><span>Phone, 24/7</span><strong>{phoneNumber}</strong></a>
+          <a href={whatsappHref} target="_blank" rel="noreferrer"><span>WhatsApp</span><strong>Message us</strong></a>
+          <a href="mailto:powerprocontractors@gmail.com"><span>Email</span><strong>powerprocontractors@gmail.com</strong></a>
+          <div><span>Opening hours</span><strong>Open 24/7</strong></div>
         </div>
-
-        <div className="grid gap-4">
-          <article className="rounded-sm border border-foreground/10 bg-background p-6 shadow-[0_10px_30px_rgba(43,49,69,0.06)]">
-            <div className="flex items-center gap-3">
-              <MapPin className="h-5 w-5 text-primary" strokeWidth={2.1} />
-              <h2 className="font-russo text-2xl text-card">Areas We Cover</h2>
-            </div>
-            <p className="mt-4 font-roboto text-base leading-7 text-foreground/75">
-              {serviceAreas.join(", ")}.
-            </p>
-          </article>
-
-          <article className="rounded-sm border border-foreground/10 bg-background p-6 shadow-[0_10px_30px_rgba(43,49,69,0.06)]">
-            <h2 className="font-russo text-2xl text-card">Popular Jobs</h2>
-            <div className="mt-4 grid gap-3">
-              {services.slice(0, 6).map((service) => (
-                <Link
-                  key={service.slug}
-                  href={`/electrical-services/${service.slug}`}
-                  className="font-roboto text-base text-foreground/78 transition hover:text-primary"
-                >
-                  {service.title}
-                </Link>
-              ))}
-            </div>
-          </article>
-
-          <article className="rounded-sm border border-foreground/10 bg-background p-6 shadow-[0_10px_30px_rgba(43,49,69,0.06)]">
-            <h2 className="font-russo text-2xl text-card">Need More Detail?</h2>
-            <p className="mt-4 font-roboto text-base leading-7 text-foreground/75">
-              Browse the service pages first if you want to see the type of work
-              covered before getting in touch.
-            </p>
-            <Link
-              href="/electrical-services"
-              className="mt-5 inline-flex items-center gap-2 font-roboto text-base font-medium text-primary transition hover:text-card"
-            >
-              <span>See All Services</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={2.1} />
-            </Link>
-          </article>
-        </div>
-      </section>
-    </main>
-  );
+        <address className="contact-address"><strong>PowerPro Contractors Ltd</strong><br/>Company number: {companyNumber}<br/>Registered office: {registeredOfficeAddress}<br/><a href={phoneHref}>{phoneNumber}</a></address>
+        <iframe className="map" src="https://www.google.com/maps?q=Luton%2C%20Bedfordshire&output=embed" title="Map showing Luton, Bedfordshire" loading="lazy"/>
+      </div>
+      <div className="contact-form-column">
+        <QuoteRequestForm town="Luton" title="Request a free quote" subtitle="We'll call you back, usually within the hour." submitLabel="Request my free quote"/>
+        <div className="panel contact-next"><h3>What happens next?</h3><ul><li>We review the details you send.</li><li>We contact you to clarify the work.</li><li>We discuss the next step and a quote.</li></ul><Link href="/electrical-services">Browse electrical services <ArrowUpRight size={13}/></Link></div>
+      </div>
+    </div></section>
+  </main>;
 }

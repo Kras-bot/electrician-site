@@ -13,10 +13,6 @@ export const certifications: Certification[] = [
     imageSrc: "/Icons/Certifications/city-guilds-logo.png",
   },
   {
-    name: "Gas Safe Register",
-    imageSrc: "/Icons/Certifications/gas-safe-register-logo.png",
-  },
-  {
     name: "NAPIT",
     imageSrc: "/Icons/Certifications/napit-logo.png",
   },

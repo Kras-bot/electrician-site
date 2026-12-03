@@ -1,79 +1,37 @@
-import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
-import { phoneHref, phoneNumber } from "@/data/contact";
-
-const footerLinks = [
-  { href: "/", label: "Home" },
-  { href: "/electrical-services", label: "Services" },
-  { href: "/about-us", label: "About" },
-  { href: "/contact-us", label: "Contact" },
-];
+import { Facebook, Instagram, Phone } from "lucide-react";
+import {
+  facebookUrl,
+  instagramUrl,
+  companyNumber,
+  registeredOfficeAddress,
+  phoneHref,
+  phoneNumber,
+} from "@/data/contact";
+import { services } from "@/data/services";
+import { locationPages, locationHref } from "@/data/locationPages";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-card text-background">
-      <div className="mx-auto grid w-[95%] max-w-7xl gap-10 py-14 md:grid-cols-[1.35fr_0.7fr_0.95fr] md:gap-12">
-        <div className="max-w-[40rem] text-center md:text-left">
-          <Link href="/" className="inline-flex justify-center md:inline-block">
-            <BrandLogo />
-          </Link>
-
-          <p className="mx-auto mt-6 max-w-[42ch] font-roboto text-base leading-7 text-background/72 md:mx-0">
-            PowerPro Contractors is a trusted electrician service for Luton,
-            delivering reliable domestic electrical work with clear
-            communication and tidy workmanship.
-          </p>
-
-          <p className="mt-4 font-russo text-lg text-primary">
-            Your Property, Our Priority
-          </p>
-        </div>
-
-        <div className="text-center md:text-left">
-          <p className="font-russo text-lg text-background">Menu</p>
-          <nav className="mt-5 grid gap-3 justify-items-center md:justify-items-start">
-            {footerLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="font-roboto text-base text-background/72 transition hover:text-primary"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <div className="text-center md:text-left">
-          <p className="font-russo text-lg text-background">Contact</p>
-
-          <a
-            href={phoneHref}
-            className="mt-5 inline-flex items-center gap-3 font-russo text-2xl text-background transition hover:text-primary"
-          >
-            <Phone className="h-5 w-5 text-primary" strokeWidth={2.2} />
-            <span>{phoneNumber}</span>
-          </a>
-
+    <>
+      <section className="callbar"><div className="wrap"><h2><svg className="callbar-bolt" viewBox="0 0 62 100" aria-hidden="true"><path fill="currentColor" d="M57.6 2 4 55 53.6 41 31 40.4Z"/><path fill="currentColor" d="M19 55.4 52 44 2 95.6 28 55.4Z"/></svg>Need an electrician today?</h2><a className="btn" href={phoneHref}><Phone aria-hidden="true"/> Call {phoneNumber}</a></div></section>
+      <footer className="site-footer"><div className="wrap">
+        <div className="fgrid">
           <div>
-            <Link
-              href="/contact-us"
-              className="mt-6 inline-flex items-center gap-2 bg-primary px-5 py-3 font-russo text-base text-background transition hover:bg-primary/90"
-            >
-              <span>Get In Touch</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
-            </Link>
+            <Link className="brand flogo" href="/" aria-label="PowerPro Contractors home"><svg className="bolt" viewBox="0 0 62 100" aria-hidden="true"><path fill="#E1251B" d="M57.6 2 4 55 53.6 41 31 40.4Z"/><path fill="#C0C8CF" d="M19 55.4 52 44 2 95.6 28 55.4Z"/></svg><span className="word"><b>POWER PRO</b><small>CONTRACTORS</small></span></Link>
+            <p className="tag">Your property, our priority.</p>
+            <address>PowerPro Contractors Ltd<br/>Company number: {companyNumber}<br/>Registered office: {registeredOfficeAddress}<br/><a href={phoneHref}>{phoneNumber}</a><br/><a href="mailto:powerprocontractors@gmail.com">powerprocontractors@gmail.com</a><br/>Open 24 hours, 7 days a week</address>
+            <div className="footer-socials" aria-label="Follow PowerPro Contractors">
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="PowerPro Contractors on Instagram"><Instagram aria-hidden="true"/> Instagram</a>
+              <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="PowerPro Contractors on Facebook"><Facebook aria-hidden="true"/> Facebook</a>
+            </div>
           </div>
+          <div><h3>Services</h3><ul>{services.map(s => <li key={s.slug}><Link href={`/electrical-services/${s.slug}`}>{s.title}</Link></li>)}</ul></div>
+          <div><h3>Areas</h3><ul>{locationPages.map(l => <li key={l.slug}><Link href={locationHref(l)}>{l.name}</Link></li>)}</ul></div>
+          <div><h3>Company</h3><ul><li><Link href="/about-us">About us</Link></li><li><Link href="/contact-us">Contact</Link></li><li><Link href="/electrical-services">All services</Link></li><li><Link href="/areas">Areas we cover</Link></li><li><Link href="/request-a-quote">Request a quote</Link></li></ul></div>
         </div>
-      </div>
-
-      <div className="border-t border-background/10">
-        <div className="mx-auto flex w-[95%] max-w-7xl flex-col items-center gap-3 py-5 text-center font-roboto text-sm text-background/58 sm:flex-row sm:justify-between sm:text-left">
-          <p>Trusted electrician service for Luton.</p>
-          <p>© 2026 PowerPro Contractors. All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
+        <div className="legal"><span>© {new Date().getFullYear()} PowerPro Contractors. All rights reserved.</span><span>Electricians in Luton and surrounding areas.</span></div>
+      </div></footer>
+    </>
   );
 }
